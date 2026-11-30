@@ -1018,7 +1018,7 @@ verify().catch(hide);
   function add(label,fn,primary){const x=document.createElement('button');x.type='button';x.textContent=label;if(primary)x.className='primary';x.addEventListener('click',fn);acts.appendChild(x);return x}
   const enc=()=>encodeURIComponent(ta.value);
   if(phone){
-   add('WhatsApp',()=>window.open('https://wa.me/'+waNumber(phone)+'?text='+enc(),'_blank','noopener'),true);
+   add('WhatsApp',()=>{const url='https://wa.me/'+waNumber(phone)+'?text='+enc();const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));if(mobile){window.location.href=url}else{window.open(url,'_blank')}},true);
    add('Text message',()=>{window.location.href='sms:'+phone+'?&body='+enc()});
   }
   if(email)add('Email',()=>{window.location.href='mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent('Cleaning reminder')+'&body='+enc()});
